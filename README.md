@@ -172,3 +172,13 @@ LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You c
 <a href="#start-of-content">↥ Scroll to top</a>
 </td></table>
 </div>
+
+---
+
+## Halis (este fork)
+
+Este fork é o **Halis**, versão para assistir vídeos baseada no LibreTube
+acima. Nome, ícone e pacote foram trocados para Halis (`app.halis.video`,
+versão 1.0.0), mantendo a licença GPL-3.0, os créditos e o código-fonte
+completos. Detalhes, limites honestos (sem conta Halis, sem postar) e como
+o APK é gerado estão em [HALIS.md](HALIS.md).
