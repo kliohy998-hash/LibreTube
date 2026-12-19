@@ -253,7 +253,7 @@ class ShortsFragment : Fragment(R.layout.fragment_shorts) {
 
     override fun onResume() {
         super.onResume()
-        exoPlayer?.playWhenReady = exoPlayer?.mediaItemCount?.let { it > 0 } ?: false
+        exoPlayer?.let { it.playWhenReady = it.mediaItemCount > 0 }
     }
 
     override fun onDestroyView() {
