@@ -1,14 +1,15 @@
-name: Halis Videos Build
+name: HalisTube Build
 
 on:
   workflow_dispatch:
   push:
     branches:
       - halis-video
+      - halistube
 
 jobs:
   build:
-    name: Build Halis debug APK
+    name: Build HalisTube debug APK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -28,6 +29,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
-          name: halis-videos-apk
+          name: halistube-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

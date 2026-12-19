@@ -60,6 +60,11 @@
         android:label="fragment_trends"
         tools:layout="@layout/fragment_trends_content" />
     <fragment
+        android:id="@+id/shortsFragment"
+        android:name="com.github.libretube.ui.fragments.ShortsFragment"
+        android:label="@string/halistube_shorts_title"
+        tools:layout="@layout/fragment_shorts" />
+    <fragment
         android:id="@+id/subscriptionsFragment"
         android:name="com.github.libretube.ui.fragments.SubscriptionsFragment"
         android:label="fragment_subscriptions"

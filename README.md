@@ -1,3 +1,9 @@
+# HalisTube
+
+Versão renomeada do **LibreTube** upstream para assistir vídeos, com aba HalisTube Shorts, comentários reais e busca de GIFs animados. Leia [`HALISTUBE.md`](HALISTUBE.md) para o que esta versão faz, seus limites e a licença GPL-3.0 (arquivo `LICENSE` mantido intacto).
+
+---
+
 <div align="center">
   <img src="assets/banners/gh-banner.png" width="auto" height="auto" alt="LibreTube">
 

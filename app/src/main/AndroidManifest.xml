@@ -85,6 +85,10 @@
             android:screenOrientation="locked" />
 
         <activity
+            android:name=".ui.activities.GifViewerActivity"
+            android:screenOrientation="locked" />
+
+        <activity
             android:name=".ui.activities.AddToQueueActivity"
             android:enabled="true"
             android:exported="true"

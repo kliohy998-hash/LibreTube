@@ -1,3 +1,5 @@
+> **Atualização:** a versão atual é o **HalisTube 1.1.0** (`app.halistube.video`) — veja `HALISTUBE.md`. Este arquivo ficou como registro da versão Halis Vídeos 1.0.0.
+
 # Halis — vídeos (fork do LibreTube)
 
 Este repositório é o **Halis**, uma versão renomeada do projeto real e mantido

@@ -31,13 +31,13 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.halis.video"
+        applicationId = "app.halistube.video"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1000
-        versionName = "1.0.0"
+        versionCode = 1100
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        resValue("string", "app_name", "Halis")
+        resValue("string", "app_name", "HalisTube")
     }
 
     ksp {
@@ -73,8 +73,8 @@ android {
 
         getByName("debug") {
             isDebuggable = true
-            // Halis: sem sufixo .debug para o pacote ficar app.halis.video
-            resValue("string", "app_name", "Halis")
+            // HalisTube: sem sufixo .debug para o pacote ficar app.halistube.video
+            resValue("string", "app_name", "HalisTube")
         }
     }
 
@@ -173,6 +173,7 @@ dependencies {
     coreLibraryDesugaring(libs.desugaring)
     implementation(libs.coil)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.coil.gif)
 
     /* Room */
     ksp(libs.room.compiler)

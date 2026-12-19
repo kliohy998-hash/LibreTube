@@ -548,6 +548,7 @@ class MainActivity : AbstractPlayerHostActivity() {
             when (it) {
                 TopLevelDestination.Home.route -> navController.navigate(R.id.homeFragment)
                 TopLevelDestination.Trends.route -> navController.navigate(R.id.trendsFragment)
+                TopLevelDestination.Shorts.route -> navController.navigate(R.id.shortsFragment)
                 TopLevelDestination.Subscriptions.route -> navController.navigate(R.id.subscriptionsFragment)
                 TopLevelDestination.Library.route -> navController.navigate(R.id.libraryFragment)
             }

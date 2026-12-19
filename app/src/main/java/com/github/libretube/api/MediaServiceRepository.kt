@@ -17,6 +17,7 @@ interface MediaServiceRepository {
     fun getTrendingCategories(): List<TrendingCategory>
 
     suspend fun getTrending(region: String, category: TrendingCategory): List<StreamItem>
+    suspend fun getShortsFeed(): List<StreamItem>
     suspend fun getStreams(videoId: String): Streams
     suspend fun getComments(videoId: String): CommentsPage
     suspend fun getSegments(

@@ -14,11 +14,13 @@ import androidx.core.net.toUri
 import coil3.ImageLoader
 import coil3.disk.DiskCache
 import coil3.disk.directory
+import coil3.gif.GifDecoder
 import coil3.load
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import coil3.request.target
 import coil3.toBitmap
 import com.github.libretube.BuildConfig
 import com.github.libretube.extensions.toAndroidUri
@@ -55,6 +57,9 @@ object ImageHelper {
                 add(
                     OkHttpNetworkFetcherFactory(httpClient.build())
                 )
+                // HalisTube: decode animated GIFs (also on API 26-27) so GIFs in
+                // comments/grids and the GIF browser really move
+                add(GifDecoder.Factory())
             }
             .apply {
                 diskCachePolicy(CachePolicy.ENABLED)
@@ -83,6 +88,26 @@ object ImageHelper {
         cacheSnapshot?.close()
 
         return isCacheHit ?: false
+    }
+
+    /**
+     * Load an animated image (GIF) from a url into an imageView using the
+     * shared [imageLoader] (which has the GIF decoder registered).
+     */
+    fun loadAnimatedImage(url: String?, target: ImageView, onDone: (() -> Unit)? = null) {
+        if (url.isNullOrEmpty()) {
+            onDone?.invoke()
+            return
+        }
+        val request = ImageRequest.Builder(target.context)
+            .data(url)
+            .target(target)
+            .listener(
+                onSuccess = { _, _ -> onDone?.invoke() },
+                onError = { _, _ -> onDone?.invoke() }
+            )
+            .build()
+        imageLoader.enqueue(request)
     }
 
     /**

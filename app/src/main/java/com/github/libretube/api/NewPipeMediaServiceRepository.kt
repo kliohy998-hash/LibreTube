@@ -22,6 +22,7 @@ import com.github.libretube.api.obj.StreamItem.Companion.TYPE_STREAM
 import com.github.libretube.api.obj.Streams
 import com.github.libretube.api.obj.Subtitle
 import com.github.libretube.api.poToken.PoTokenGenerator
+import com.github.libretube.db.DatabaseHolder
 import com.github.libretube.extensions.sha256Sum
 import com.github.libretube.extensions.toID
 import com.github.libretube.helpers.NewPipeExtractorInstance
@@ -511,6 +512,51 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
             nextpage = commentsInfo.nextPage?.toNextPageString(),
             comments = commentsInfo.items.map { it.toComment() }
         )
+    }
+
+    /**
+     * HalisTube Shorts feed: real items only.
+     *
+     * Sources, in order:
+     * 1. Shorts already saved in the local subscriptions feed database
+     *    (channels the user subscribed to on this device).
+     * 2. A real search for "#shorts" / "shorts" through the NewPipe extractor.
+     * Results are de-duplicated by video id and filtered to short videos
+     * (explicit Short flag or a duration of at most 60 seconds; when the
+     * extractor reports no durations at all, the search results are used
+     * as-is because the query itself targets Shorts).
+     */
+    override suspend fun getShortsFeed(): List<StreamItem> = withContext(Dispatchers.IO) {
+        val localShorts = runCatching {
+            DatabaseHolder.Database.feedDao().getAll()
+                .filter { it.isShort }
+                .map { it.toStreamItem() }
+        }.getOrDefault(emptyList())
+
+        val searched = mutableListOf<StreamItem>()
+        for (query in listOf("#shorts", "shorts")) {
+            runCatching {
+                getSearchResults(query, "videos").items
+                    .filter { it.type == TYPE_STREAM }
+                    .map { it.toStreamItem() }
+            }.getOrDefault(emptyList()).let { searched.addAll(it) }
+        }
+
+        val combined = (localShorts + searched)
+            .distinctBy { it.url.orEmpty().toID() }
+            .filter { !it.url.isNullOrEmpty() }
+
+        val filtered = combined.filter { item ->
+            item.isShort || (item.duration != null && item.duration in 1..60)
+        }
+        val result = filtered.ifEmpty {
+            // no duration/flag information: keep the shortest real search
+            // results instead of inventing examples
+            combined.filter { (it.duration ?: -1L) > 0 }
+                .sortedBy { it.duration }
+                .ifEmpty { combined }
+        }
+        result.take(30)
     }
 
     companion object {
