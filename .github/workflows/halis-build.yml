@@ -20,11 +20,8 @@ jobs:
           distribution: "temurin"
           cache: "gradle"
 
-      - name: Ensure Android SDK 36
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
-
+      # Sem passo de sdkmanager: o runner ubuntu-latest ja traz o Android SDK,
+      # igual ao workflow de CI do projeto original (libre-tube/LibreTube).
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
 
